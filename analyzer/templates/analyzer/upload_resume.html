@@ -1,0 +1,50 @@
+{% extends 'analyzer/base.html' %}
+
+{% block content %}
+<section style="padding: 60px 0;">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="custom-card p-5">
+                    <div class="text-center mb-4">
+                        <h2 class="section-title">Upload Your Resume</h2>
+                        <p style="color: #666; font-size: 17px;">
+                            Fill in your details and upload your PDF resume for instant analysis.
+                        </p>
+                    </div>
+
+                    <form method="POST" enctype="multipart/form-data">
+                        {% csrf_token %}
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Full Name</label>
+                            {{ form.name }}
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Email Address</label>
+                            {{ form.email }}
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Target Role</label>
+                            {{ form.target_role }}
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">Upload Resume (PDF only)</label>
+                            {{ form.resume_file }}
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                Analyze Resume
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

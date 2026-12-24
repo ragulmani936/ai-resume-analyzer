@@ -1,0 +1,53 @@
+{% extends 'analyzer/base.html' %}
+
+{% block content %}
+<section style="padding: 50px 0;">
+    <div class="container">
+        <div class="custom-card p-4">
+            <h2 class="text-center mb-4">My Resume History</h2>
+
+            {% if resumes %}
+                <div class="table-responsive">
+                    <table class="table table-bordered table-hover align-middle">
+                        <thead class="table-primary">
+                            <tr>
+                                <th>S.No</th>
+                                <th>Name</th>
+                                <th>Target Role</th>
+                                <th>Score</th>
+                                <th>View Result</th>
+                                <th>Delete</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for resume in resumes %}
+                            <tr>
+                                <td>{{ forloop.counter }}</td>
+                                <td>{{ resume.name }}</td>
+                                <td>{{ resume.target_role }}</td>
+                                <td>{{ resume.score }}%</td>
+                                <td>
+                                    <a href="{% url 'result' resume.id %}" class="btn btn-sm btn-success">
+                                        View
+                                    </a>
+                                </td>
+                                <td>
+                                    <a href="{% url 'delete_resume' resume.id %}" class="btn btn-sm btn-danger">
+                                        Delete
+                                    </a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div class="text-center">
+                    <p>No resumes uploaded yet.</p>
+                    <a href="{% url 'upload_resume' %}" class="btn btn-primary">Upload Resume</a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}

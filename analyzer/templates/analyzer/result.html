@@ -1,0 +1,135 @@
+{% extends 'analyzer/base.html' %}
+
+{% block content %}
+<div class="container result-box">
+    <div class="card card-custom p-4">
+        <h2 class="text-center mb-4">Resume Analysis Result</h2>
+
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <h5>Name:</h5>
+                <p>{{ resume.name }}</p>
+            </div>
+            <div class="col-md-6">
+                <h5>Email:</h5>
+                <p>{{ resume.email }}</p>
+            </div>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <h5>Target Role:</h5>
+                <p>{{ resume.target_role }}</p>
+            </div>
+            <div class="col-md-6">
+                <h5>Resume Score:</h5>
+                <div class="progress mb-3" style="height: 30px;">
+                    <div
+                        class="progress-bar bg-success"
+                        role="progressbar"
+                        style="width: {{ resume.score }}%;"
+                        aria-valuenow="{{ resume.score }}"
+                        aria-valuemin="0"
+                        aria-valuemax="100"
+                    >
+                        {{ resume.score }}%
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <hr>
+
+        <h4 class="mt-4">Skills Found</h4>
+        <div class="mb-3">
+            {% if skills_found_list %}
+                {% for skill in skills_found_list %}
+                    <span class="skill-badge">{{ skill }}</span>
+                {% endfor %}
+            {% else %}
+                <p>No skills found.</p>
+            {% endif %}
+        </div>
+
+        <h4 class="mt-4">Missing Skills</h4>
+        <div class="mb-3">
+            {% if missing_skills_list %}
+                {% for skill in missing_skills_list %}
+                    <span class="missing-badge">{{ skill }}</span>
+                {% endfor %}
+            {% else %}
+                <p>No missing skills.</p>
+            {% endif %}
+        </div>
+
+        <h4 class="mt-4">Suggestions</h4>
+            <div class="mb-4">
+                {% if suggestions %}
+                {% for suggestion in suggestions %}
+            <div class="suggestion-item">{{ suggestion }}</div>
+                {% endfor %}
+                {% else %}
+                <p>No suggestions available.</p>
+                {% endif %}
+            </div>
+
+<div class="mt-4 mb-3">
+    <a href="{% url 'download_pdf_report' resume.id %}" class="btn btn-primary">
+        Download PDF Report
+    </a>
+</div>
+
+        <h4 class="mt-4">Skill Analysis Chart</h4>
+        <div style="max-width: 420px; margin: 20px auto;">
+            <canvas id="skillChart"></canvas>
+        </div>
+        <p id="chartMessage" class="text-center text-danger"></p>
+
+        <h4 class="mt-4">Extracted Resume Text</h4>
+        <textarea class="form-control" rows="12" readonly>{{ resume.extracted_text }}</textarea>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    window.addEventListener("load", function () {
+        const foundCount = parseInt("{{ skills_found_list|length }}") || 0;
+        const missingCount = parseInt("{{ missing_skills_list|length }}") || 0;
+
+        const canvas = document.getElementById("skillChart");
+        const message = document.getElementById("chartMessage");
+
+        if (typeof Chart === "undefined") {
+            message.innerText = "Chart library did not load. Check your internet connection and refresh the page.";
+            return;
+        }
+
+        if (!canvas) {
+            message.innerText = "Chart canvas not found.";
+            return;
+        }
+
+        const ctx = canvas.getContext("2d");
+
+        new Chart(ctx, {
+            type: "pie",
+            data: {
+                labels: ["Skills Found", "Missing Skills"],
+                datasets: [{
+                    data: [foundCount, missingCount],
+                    backgroundColor: ["#198754", "#dc3545"],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: "top"
+                    }
+                }
+            }
+        });
+    });
+</script>
+{% endblock %}

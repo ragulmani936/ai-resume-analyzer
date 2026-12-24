@@ -1,0 +1,27 @@
+{% extends 'analyzer/base.html' %}
+
+{% block content %}
+<section style="padding: 60px 0;">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-6">
+                <div class="custom-card p-5 text-center">
+                    <h2 class="mb-4 text-danger">Delete Resume</h2>
+                    <p class="mb-4">
+                        Are you sure you want to delete
+                        <strong>{{ resume.name }}</strong>
+                        for the role
+                        <strong>{{ resume.target_role }}</strong>?
+                    </p>
+
+                    <form method="POST">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-danger me-2">Yes, Delete</button>
+                        <a href="{% url 'history' %}" class="btn btn-secondary">Cancel</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

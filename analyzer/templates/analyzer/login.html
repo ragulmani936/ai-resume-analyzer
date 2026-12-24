@@ -1,0 +1,41 @@
+{% extends 'analyzer/base.html' %}
+
+{% block content %}
+<section style="padding: 60px 0;">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-6">
+                <div class="custom-card p-5">
+                    <div class="text-center mb-4">
+                        <h2 class="section-title">Login</h2>
+                        <p style="color: #666;">Login to upload and analyze your resume.</p>
+                    </div>
+
+                    <form method="POST">
+                        {% csrf_token %}
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Username</label>
+                            <input type="text" name="username" class="form-control" placeholder="Enter username">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Password</label>
+                            <input type="password" name="password" class="form-control" placeholder="Enter password">
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary btn-lg">Login</button>
+                        </div>
+                    </form>
+
+                    <p class="text-center mt-3">
+                        Don’t have an account?
+                        <a href="/signup/">Create one</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
